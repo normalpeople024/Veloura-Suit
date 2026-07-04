@@ -523,6 +523,8 @@
         .jas-card {
             background: var(--dark3);
             position: relative; overflow: hidden; transition: transform .3s ease;
+            margin: 0 0.5rem 1rem 0 ;
+
         }
         .jas-card:hover { transform: translateY(-6px); z-index: 2; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
         .jas-card:hover .jas-img { transform: scale(1.07); }
@@ -772,7 +774,7 @@
         </div>
         <div class="hero-stats">
             <div class="hero-stat">
-                <div class="hero-stat-num">{{ $jasCollection->count() }}</div>
+                <div class="hero-stat-num">{{ $jasCollection->count() ?? 0 }}</div>
                 <div class="hero-stat-lbl">Total Koleksi</div>
             </div>
             <div class="hero-stat">

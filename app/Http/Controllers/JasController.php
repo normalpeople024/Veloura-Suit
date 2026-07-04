@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Jas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 class JasController extends Controller
 {
@@ -13,7 +14,7 @@ class JasController extends Controller
     // =========================================================
     public function index(Request $request)
     {
-        $user     = auth()->user();
+        $user     = Auth::user();
         $branchId = $user->branch_id; // null untuk Owner
 
         $query = Jas::with('branch')
@@ -61,6 +62,7 @@ class JasController extends Controller
     // =========================================================
     public function store(Request $request)
     {
+        $user     = Auth::user();
         $validated = $request->validate([
             'nama'       => 'required|string|max:100',
             'ukuran'     => 'required|in:XS,S,M,L,XL,XXL',
@@ -71,8 +73,8 @@ class JasController extends Controller
             'foto'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $validated['kode']      = Jas::generateKode();
-        $validated['branch_id'] = auth()->user()->branch_id; // otomatis set branch
+        $validated['kode']      = Jas::generateKode() . '-P';
+        $validated['branch_id'] = $user->branch_id; // otomatis set branch
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
             $validated['foto'] = $request->file('foto')->store('jas', 'public');

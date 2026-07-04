@@ -17,12 +17,11 @@ require __DIR__.'/auth.php';
 
 // ── Landing Page (publik) ──
 Route::get('/', function () {
-    if (auth()->check()) {
-        return redirect()->route('dashboard');
-    }
-    $jasCollection = \App\Models\Jas::where('kode', 'like', '%-P')
-                        ->orderBy('nama')
-                        ->get();
+    $jasCollection = \App\Models\Jas::with('branch')
+        ->whereIn('status', ['tersedia', 'dipinjam', 'laundry'])         // tetap pakai filter -P
+        ->orderBy('nama')
+        ->get();
+
     return view('landing', compact('jasCollection'));
 })->name('landing');
 

@@ -30,6 +30,7 @@
 
     <style>
         :root {
+            --v-cus:        #2c2b2b;
             --v-black:      #0F0F0F;
             --v-dark:       #1A1A1A;
             --v-card:       #222222;
@@ -385,7 +386,7 @@
 
         .form-control {
             width: 100%;
-            background: rgba(255,255,255,.03);
+            background: var(--v-cus);
             border: 1px solid var(--v-border);
             border-radius: 8px;
             padding: 9px 12px;
